@@ -18,6 +18,21 @@ export const portfolioData = {
   },
   projects: [
     {
+      title: "DormMatch",
+      platforms: ["Mobile App"],
+      description: "A campus roommate app \u2014 match on habits and schedule, then chat in-app once two students like each other. Rooms come with a Campus Swap marketplace for buying and selling between students and a shared expense split, all in one feed.",
+      tech: ["React Native", "Expo", "JavaScript"],
+      repo: "https://github.com/pranitaurlam/dorm-match"
+    },
+    {
+      title: "City-flow Bengaluru",
+      platforms: ["Mobile App", "Website"],
+      description: "A smart urban traffic forecasting platform for Bengaluru \u2014 an XGBoost model trained on historic traffic data predicts congestion and delay ahead of time, served through a full-stack web app and a React Native mobile app.",
+      tech: ["React Native", "Expo", "React.js", "Node.js", "Python", "XGBoost", "Machine Learning"],
+      link: "https://cityflow-navy.vercel.app/",
+      repo: "https://github.com/pranitaurlam/city-flow-Smart-Urban-Traffic-Forecasting-Platform"
+    },
+    {
       title: "AptiCore",
       description: "An aptitude preparation platform with topic-wise practice questions and performance tracking.",
       tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
