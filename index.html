@@ -108,9 +108,12 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
    Pages
    ============================================================ */
 .page{min-height:100svh;position:relative;isolation:isolate}
+/* Display is never set on .live: each page declares its own (grid/flex) and a
+   display here would win on specificity and flatten it to block. The fade is
+   on the inner content, not the page, so a page can never be left invisible. */
 .page:not(.live){display:none !important}
-.page.live{display:block;animation:pageIn .5s var(--ease) both}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page.live > *{animation:pageIn .5s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ---------- Home ---------- */
 .home{background:
@@ -354,7 +357,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   cursor:default;
   transition:transform .28s var(--ease),background .28s var(--ease),
              color .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease);
-  animation:chipIn .5s var(--ease) both;
+  animation:chipIn .5s var(--ease);
 }
 .grp li.core{background:var(--sand);color:var(--ink);border-color:var(--sand);font-weight:700}
 .grp li:hover{
@@ -379,12 +382,63 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
    Developer card
    ============================================================ */
 .cardpage{
-  background:radial-gradient(90% 70% at 50% 40%,#11402c 0%,#0a2d1e 70%);
-  min-height:100svh;display:grid;place-items:center;
-  padding:calc(var(--nav-h) + clamp(30px,6vh,60px)) var(--pad) clamp(40px,8vh,80px);
+  position:relative;overflow:hidden;
+  background:radial-gradient(75% 60% at 68% 22%,#1a5c3e 0%,#0a2d1e 62%);
+  min-height:100svh;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  align-items:center;gap:clamp(24px,4vw,70px);
+  padding:calc(var(--nav-h) + clamp(20px,4vh,48px)) var(--pad) clamp(30px,6vh,70px);
 }
-.cardwrap{display:flex;flex-direction:column;align-items:center;gap:22px}
-.flip{width:min(330px,82vw);aspect-ratio:330/452;perspective:1400px;cursor:pointer}
+/* giant name drifting behind everything */
+.ghost{
+  position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+  z-index:0;pointer-events:none;overflow:hidden;
+  display:flex;opacity:.05;
+}
+.ghost .marquee-track{animation-duration:64s}
+.ghost span{
+  font-family:var(--font-display);text-transform:uppercase;white-space:nowrap;
+  font-size:clamp(90px,17vw,250px);line-height:1;padding:0 .14em;color:#fff;
+}
+.cardpage > .card-copy,.cardpage > .hang{position:relative;z-index:1}
+
+.card-copy h1{
+  font-family:var(--font-display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(44px,7.4vw,108px);line-height:.88;letter-spacing:-.005em;
+  margin:clamp(10px,1.8vh,18px) 0;
+}
+.card-copy h1 em{font-style:normal;color:var(--sand)}
+.card-copy .lede{font-size:clamp(14.5px,1.12vw,16.5px);line-height:1.62;
+  color:rgba(255,255,255,.78);max-width:34ch}
+.card-copy .cta{margin-top:clamp(18px,3vh,30px)}
+
+/* the badge, hanging from a lanyard */
+.hang{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  transform-origin:50% -320px;
+  animation:swing 7s ease-in-out infinite alternate;
+}
+@keyframes swing{from{transform:rotate(-2.1deg)}to{transform:rotate(2.1deg)}}
+.hang:hover{animation-play-state:paused}
+.lanyard{position:relative;width:100%;height:clamp(38px,7vh,74px);display:flex;justify-content:center}
+.ribbon{
+  position:absolute;bottom:14px;width:20px;height:clamp(150px,24vh,250px);
+  background:linear-gradient(90deg,#c9b684,var(--sand) 45%,#f2e8cd);
+  box-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+.ribbon.l{transform-origin:bottom center;transform:rotate(-15deg);left:calc(50% - 26px)}
+.ribbon.r{transform-origin:bottom center;transform:rotate(15deg);right:calc(50% - 26px)}
+.clip{
+  position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  width:54px;height:22px;border-radius:5px;
+  background:linear-gradient(180deg,#f4f6f5,#9aa5a0 60%,#cfd6d2);
+  box-shadow:0 3px 10px rgba(0,0,0,.4);
+}
+.clip::after{
+  content:'';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+  width:18px;height:12px;border:3px solid #b9c2bd;border-top:none;border-radius:0 0 6px 6px;
+}
+.flip{width:min(300px,80vw);aspect-ratio:330/452;perspective:1400px;cursor:pointer}
 .flip-in{position:relative;width:100%;height:100%;transition:transform .85s var(--ease);
   -webkit-transform-style:preserve-3d;transform-style:preserve-3d}
 .flip.on .flip-in{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
@@ -399,7 +453,12 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 .flip.on .face-back{opacity:1}
 .flip.on .face-front{opacity:0}
 .face-front,.face-back{transition:opacity 0s linear .42s}
-.face-front{background:var(--paper);color:var(--ink);border:5px solid #2e6a4f}
+.face-front{background:var(--paper);color:var(--ink);border:5px solid #2e6a4f;padding-top:30px}
+.face-front::before{
+  content:'';position:absolute;top:11px;left:50%;transform:translateX(-50%);
+  width:62px;height:9px;border-radius:5px;background:#cdd6d1;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
 .face-front h3{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .face-front .hr{height:2px;background:var(--ink);margin:12px 0 16px}
 .face-front .ph{
@@ -423,6 +482,11 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 .face-back dt{color:var(--sand);font-weight:700}
 .face-back dd{color:rgba(255,255,255,.85);margin-bottom:10px}
 .fliphint{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.75)}
+.fliphint::before{
+  content:'\21BB';font-size:19px;line-height:1;color:var(--sand);
+  display:inline-block;animation:nudge 2.6s ease-in-out infinite;
+}
+@keyframes nudge{0%,70%,100%{transform:rotate(0)}82%{transform:rotate(-28deg)}}
 .fliphint b{color:var(--sand);font-weight:600}
 
 /* ============================================================
@@ -474,6 +538,12 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   .cta{flex-direction:column;align-items:stretch}
   .btn{width:100%}
   .grp{grid-template-columns:1fr;gap:14px}
+  .cardpage{grid-template-columns:1fr;gap:clamp(18px,4vh,36px)}
+  .card-copy .cta{flex-direction:row;gap:12px}
+  .card-copy .cta .btn{width:auto;flex:1}
+  .lanyard{height:52px}
+  .ribbon{height:66px}
+  .hang{transform-origin:50% -150px}
   .case-text{justify-content:flex-start}
   .case-stage{margin:0;flex-direction:column;align-items:stretch;gap:26px}
   .phones{grid-template-columns:1fr;max-width:280px;margin:0 auto;gap:24px}
@@ -579,7 +649,21 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 
 <!-- ======================= DEVELOPER CARD ======================= -->
 <section class="page cardpage" id="page-card">
-  <div class="cardwrap">
+  <div class="ghost" aria-hidden="true"><div class="marquee-track" id="ghost"></div></div>
+
+  <div class="card-copy">
+    <div class="k">Developer card</div>
+    <h1>Take my<br><em>card</em></h1>
+    <p class="lede">Name, GitHub and e-mail on the front. Flip it over for a QR
+       that drops you straight into my LinkedIn.</p>
+    <div class="cta">
+      <a class="btn btn-sand" href="mailto:pranitaurlam@gmail.com">Email me</a>
+      <a class="btn btn-line" href="https://github.com/pranitaurlam" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </div>
+
+  <div class="hang">
+    <div class="lanyard"><span class="ribbon l"></span><span class="ribbon r"></span><span class="clip"></span></div>
     <div class="flip" id="flip" role="button" tabindex="0" aria-label="Flip the developer card">
       <div class="flip-in">
         <div class="face face-front">
@@ -720,6 +804,10 @@ var MARQUEE = ['React','Node.js','MongoDB','Python','React Native','Next.js','XG
   }
   $('marquee').innerHTML = html;
   $('marquee2').innerHTML = html;
+
+  var g = '';
+  for (var k = 0; k < 4; k++) g += '<span>Urlam Pranita ·</span>';
+  $('ghost').innerHTML = g;
 })();
 
 /* ---------------- stack ---------------- */
