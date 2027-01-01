@@ -107,13 +107,20 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 /* ============================================================
    Pages
    ============================================================ */
+html{scroll-behavior:smooth}
 .page{min-height:100svh;position:relative;isolation:isolate}
-/* Display is never set on .live: each page declares its own (grid/flex) and a
-   display here would win on specificity and flatten it to block. The fade is
-   on the inner content, not the page, so a page can never be left invisible. */
-.page:not(.live){display:none !important}
-.page.live > *{animation:pageIn .5s var(--ease)}
-@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* one continuous page: every section is always in the document, and the nav
+   pills are anchors into it */
+.case-page + .case-page{border-top:1px solid rgba(255,255,255,.07)}
+
+/* blocks lift in as they reach the viewport. The hidden state is only applied
+   when JS is running (html.js), so without it everything stays visible. */
+.js .reveal{opacity:0;transform:translateY(24px);
+  transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none}
+}
 
 /* ---------- Home ---------- */
 .home{background:
@@ -197,6 +204,18 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 .card-shot.c2 b{color:#fff}
 .card-shot.c3{left:2%;bottom:1%;transform:rotate(5deg)}
 .card-shot.c4{right:0;bottom:0;transform:rotate(-5deg);text-align:right}
+
+.scrollcue{
+  position:absolute;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--marquee-h) + clamp(10px,2vh,22px));
+  z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);transition:color .25s var(--ease);
+}
+.scrollcue:hover{color:var(--sand)}
+.scrollcue i{display:block;width:1px;height:34px;background:linear-gradient(180deg,rgba(228,211,163,.9),rgba(228,211,163,0));
+  animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.45);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 
 /* marquee */
 .marquee{
@@ -590,6 +609,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   .card-shot.c1{left:3%}
   .card-shot.c4{right:3%}
   .card-shot.c2,.card-shot.c3{display:none}
+  .scrollcue{display:none}
   .cta{flex-direction:column;align-items:stretch}
   .btn{width:100%}
   .grp{grid-template-columns:1fr;gap:14px}
@@ -605,6 +625,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   .rail{margin-top:24px}
   .case-stage{margin:0;flex-direction:column;align-items:stretch;gap:26px}
   .phones{grid-template-columns:1fr;max-width:280px;margin:0 auto;gap:24px}
+  .phone:nth-child(1),.phone:nth-child(3){transform:none}
   .case-nav{position:static;width:100%;margin-top:4px}
   .contact-foot{flex-direction:column;align-items:flex-start}
   .mailbtn{width:100%;text-align:center}
@@ -618,12 +639,12 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 
 <header class="nav" id="nav">
   <div class="pills">
-    <a class="pill" href="#/" data-nav="home">my studio</a>
-    <a class="pill" href="#/work/apticore" data-nav="work">portfolio</a>
-    <a class="pill" href="#/stack" data-nav="stack">my stack</a>
+    <a class="pill" href="#home" data-nav="home">my studio</a>
+    <a class="pill" href="#apticore" data-nav="work">portfolio</a>
+    <a class="pill" href="#stack" data-nav="stack">my stack</a>
   </div>
   <div class="pills pills-right">
-    <a class="pill" href="#/contact" data-nav="contact">contacts</a>
+    <a class="pill" href="#contact" data-nav="contact">contacts</a>
     <a class="pill" href="https://www.linkedin.com/in/pranita-urlam-811869320/" target="_blank" rel="noreferrer">discuss a project</a>
   </div>
 
@@ -634,17 +655,17 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 </header>
 
 <nav class="sheet" id="sheet" aria-label="Mobile">
-  <a href="#/" data-nav="home">my studio</a>
-  <a href="#/work/apticore" data-nav="work">portfolio</a>
-  <a href="#/stack" data-nav="stack">my stack</a>
-  <a href="#/card" data-nav="card">developer card</a>
-  <a href="#/contact" data-nav="contact">contacts</a>
+  <a href="#home" data-nav="home">my studio</a>
+  <a href="#apticore" data-nav="work">portfolio</a>
+  <a href="#stack" data-nav="stack">my stack</a>
+  <a href="#card" data-nav="card">developer card</a>
+  <a href="#contact" data-nav="contact">contacts</a>
 </nav>
 
 <main>
 
 <!-- ======================= HOME ======================= -->
-<section class="page home" id="page-home">
+<section class="page home" id="home">
   <div class="hero">
     <div class="hero-grid"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 
@@ -654,7 +675,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
       <h1>Full-stack developer building web, mobile and ML apps.</h1>
       <p class="lede">I've built 9 projects, from a Bengaluru traffic forecaster to an IPL match predictor.</p>
       <div class="cta">
-        <a class="btn btn-sand" href="#/work/apticore">See my work</a>
+        <a class="btn btn-sand" href="#apticore">See my work</a>
         <a class="btn btn-line" href="/resume.pdf" download>Download résumé</a>
       </div>
     </div>
@@ -662,16 +683,17 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
     <div class="collage">
       <div class="portrait-ring"></div>
       <div class="portrait"><img src="/pranita.jpg" alt="Portrait of Urlam Pranita" width="900" height="900"></div>
-      <a class="card-shot c1" href="#/work/cityflow"><img src="/shots/cityflow.jpg" alt=""><b>City-flow Bengaluru</b></a>
-      <a class="card-shot c2" href="#/work/apticore"><img src="/shots/apticore.jpg" alt=""><b>AptiCore</b></a>
-      <a class="card-shot c3" href="#/work/jasmine"><img src="/shots/jasmine.jpg" alt=""><b>Jasmine AI</b></a>
-      <a class="card-shot c4" href="#/work/moonlit"><img src="/shots/moonlit.jpg" alt=""><b>Moonlit Pages</b></a>
+      <a class="card-shot c1" href="#cityflow"><img src="/shots/cityflow.jpg" alt=""><b>City-flow Bengaluru</b></a>
+      <a class="card-shot c2" href="#apticore"><img src="/shots/apticore.jpg" alt=""><b>AptiCore</b></a>
+      <a class="card-shot c3" href="#jasmine"><img src="/shots/jasmine.jpg" alt=""><b>Jasmine AI</b></a>
+      <a class="card-shot c4" href="#moonlit"><img src="/shots/moonlit.jpg" alt=""><b>Moonlit Pages</b></a>
     </div>
 
+    <a class="scrollcue" href="#apticore" aria-label="Scroll to the work"><span>scroll</span><i></i></a>
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
   </div>
 
-  <div class="strip">
+  <div class="strip reveal">
     <div>
       <div class="k">About me</div>
       <p>I'm a student at Medhavi Skills University (WISE programme by Polaris School of Technology)
@@ -679,22 +701,22 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
          useful software and learning through real projects.</p>
       <p>I'm exploring full-stack development and actively looking for opportunities to learn,
          contribute and grow as a software engineer.</p>
-      <a class="more" href="#/stack">Skills and technologies →</a>
+      <a class="more" href="#stack">Skills and technologies →</a>
     </div>
     <div>
       <div class="k">Developer card</div>
       <p>The short version — name, GitHub, e-mail and a QR straight to my LinkedIn.</p>
-      <a class="btn btn-sand" style="margin-top:22px" href="#/card">Open the card</a>
+      <a class="btn btn-sand" style="margin-top:22px" href="#card">Open the card</a>
     </div>
   </div>
 </section>
 
 <!-- ======================= CASE (rendered) ======================= -->
-<section class="page" id="page-work"></section>
+<div id="work"></div>
 
 <!-- ======================= STACK ======================= -->
-<section class="page stack" id="page-stack">
-  <div class="stack-head">
+<section class="page stack" id="stack">
+  <div class="stack-head reveal">
     <div>
       <h1>My <em>stack</em></h1>
       <p class="hollow">things I build with</p>
@@ -706,10 +728,10 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 </section>
 
 <!-- ======================= DEVELOPER CARD ======================= -->
-<section class="page cardpage" id="page-card">
+<section class="page cardpage" id="card">
   <div class="ghost" aria-hidden="true"><div class="marquee-track" id="ghost"></div></div>
 
-  <div class="card-copy">
+  <div class="card-copy reveal">
     <div class="k">Developer card</div>
     <h1>Take my<br><em>card</em></h1>
     <p class="lede">Name, GitHub and e-mail on the front. Flip it over for a QR
@@ -720,7 +742,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
     </div>
   </div>
 
-  <div class="hang">
+  <div class="hang reveal">
     <div class="lanyard"><span class="ribbon l"></span><span class="ribbon r"></span><span class="clip"></span></div>
     <div class="flip" id="flip" role="button" tabindex="0" aria-label="Flip the developer card">
       <div class="flip-in">
@@ -749,11 +771,11 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 </section>
 
 <!-- ======================= CONTACT ======================= -->
-<section class="page contact" id="page-contact">
-  <div class="sc">Have an idea?</div>
-  <h1>Let’s build<br>something together</h1>
+<section class="page contact" id="contact">
+  <div class="sc reveal">Have an idea?</div>
+  <h1 class="reveal">Let’s build<br>something together</h1>
   <div class="hr"></div>
-  <div class="contact-foot">
+  <div class="contact-foot reveal">
     <a class="mailbtn" href="mailto:pranitaurlam@gmail.com">pranitaurlam@gmail.com</a>
     <div class="contact-links">
       <a href="https://www.linkedin.com/in/pranita-urlam-811869320/" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -766,6 +788,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 </main>
 
 <script>
+document.documentElement.classList.add('js');
 (function(){
 'use strict';
 var $ = function(id){ return document.getElementById(id); };
@@ -892,7 +915,7 @@ var MARQUEE = ['React','Node.js','MongoDB','Python','React Native','Next.js','XG
 /* ---------------- case renderer ---------------- */
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
-function renderCase(i){
+function caseHTML(i){
   var c = CASES[i];
   var prev = CASES[(i - 1 + CASES.length) % CASES.length];
   var next = CASES[(i + 1) % CASES.length];
@@ -916,10 +939,10 @@ function renderCase(i){
     stage = '<div class="laptop"><div class="laptop-screen"><img src="' + c.shot + '" alt="' + esc(c.title) + ' screenshot" loading="lazy"></div><div class="laptop-deck"></div></div>';
   }
 
-  var prevHref = i === 0 ? '#/' : '#/work/' + prev.slug;
+  var prevHref = i === 0 ? '#home' : '#' + prev.slug;
   var prevLabel = i === 0 ? 'Home' : prev.title;
-  var nextHref = i === CASES.length - 1 ? '#/contact' : '#/work/' + next.slug;
-  var nextLabel = i === CASES.length - 1 ? 'Contact me' : next.title;
+  var nextHref = i === CASES.length - 1 ? '#stack' : '#' + next.slug;
+  var nextLabel = i === CASES.length - 1 ? 'My stack' : next.title;
 
   var meta = '';
   for (var m = 0; m < c.meta.length; m++){
@@ -928,13 +951,11 @@ function renderCase(i){
 
   var rail = '';
   for (var r = 0; r < CASES.length; r++){
-    rail += '<a class="' + (r === i ? 'at' : '') + '" href="#/work/' + CASES[r].slug +
+    rail += '<a class="' + (r === i ? 'at' : '') + '" href="#' + CASES[r].slug +
             '" aria-label="' + esc(CASES[r].title) + '"><b></b></a>';
   }
 
-  var el = $('page-work');
-  el.style.background = c.bg;
-  el.innerHTML =
+  return '<section class="page case-page reveal" id="' + c.slug + '" style="background:' + c.bg + '">' +
     '<div class="case">' +
       '<div class="case-text">' +
         '<div class="case-num" aria-hidden="true">' + ('0' + (i + 1)).slice(-2) + '</div>' +
@@ -954,56 +975,87 @@ function renderCase(i){
           '<a href="' + nextHref + '">' + esc(nextLabel) + '<span class="ar">&rarr;</span></a>' +
         '</div>' +
       '</div>' +
-    '</div>';
-  document.title = c.title + ' — Urlam Pranita';
+    '</div>' +
+  '</section>';
 }
 
-/* ---------------- router ---------------- */
-var PAGES = { home:'page-home', work:'page-work', stack:'page-stack', card:'page-card', contact:'page-contact' };
+/* ---------------- one long page ---------------- */
+(function(){
+  var html = '';
+  for (var i = 0; i < CASES.length; i++) html += caseHTML(i);
+  $('work').innerHTML = html;
+})();
 
-function show(key){
-  for (var k in PAGES){
-    var el = $(PAGES[k]);
-    el.classList.toggle('live', k === key);
-  }
+/* which nav pill is lit, as you scroll */
+(function(){
+  var map = [['home','home'],['work','work'],['stack','stack'],['card','card'],['contact','contact']];
   var links = document.querySelectorAll('[data-nav]');
-  for (var i = 0; i < links.length; i++){
-    var nk = links[i].getAttribute('data-nav');
-    links[i].classList.toggle('on', nk === key || (key === 'card' && nk === 'home'));
+
+  function light(key){
+    for (var i = 0; i < links.length; i++){
+      links[i].classList.toggle('on', links[i].getAttribute('data-nav') === key);
+    }
+    document.body.setAttribute('data-page', key);
   }
-  document.body.setAttribute('data-page', key);
-  document.body.classList.remove('menu-open');
-  $('burger').setAttribute('aria-expanded', 'false');
-}
 
-function route(){
-  var h = location.hash.replace(/^#\/?/, '');
-  var parts = h.split('/');
+  if (!('IntersectionObserver' in window)) { light('home'); return; }
 
-  if (parts[0] === 'work'){
-    var idx = 0;
-    for (var i = 0; i < CASES.length; i++) if (CASES[i].slug === parts[1]) idx = i;
-    renderCase(idx);
-    show('work');
-  } else if (parts[0] === 'stack'){
-    show('stack'); document.title = 'My stack — Urlam Pranita';
-  } else if (parts[0] === 'card'){
-    show('card'); document.title = 'Developer card — Urlam Pranita';
-  } else if (parts[0] === 'contact'){
-    show('contact'); document.title = 'Contact — Urlam Pranita';
-  } else {
-    show('home'); document.title = 'Urlam Pranita — Full-Stack Developer';
+  var seen = {};
+  var io = new IntersectionObserver(function(entries){
+    for (var i = 0; i < entries.length; i++){
+      seen[entries[i].target.id] = entries[i].isIntersecting ? entries[i].intersectionRatio : 0;
+    }
+    var best = 'home', top = 0;
+    for (var j = 0; j < map.length; j++){
+      var r = seen[map[j][0]] || 0;
+      if (r > top){ top = r; best = map[j][1]; }
+    }
+    light(best);
+  }, { threshold: [0, .25, .5, .75] });
+
+  for (var k = 0; k < map.length; k++){
+    var el = $(map[k][0]);
+    if (el) io.observe(el);
   }
-  window.scrollTo(0, 0);
-}
+})();
 
-window.addEventListener('hashchange', route);
-route();
+/* reveal blocks as they come into view */
+(function(){
+  var blocks = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)){
+    for (var i = 0; i < blocks.length; i++) blocks[i].classList.add('in');
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    for (var i = 0; i < entries.length; i++){
+      if (entries[i].isIntersecting){
+        entries[i].target.classList.add('in');
+        io.unobserve(entries[i].target);
+      }
+    }
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .08 });
+  for (var j = 0; j < blocks.length; j++) io.observe(blocks[j]);
+})();
+
+/* old deep links (#/work/ipl, #/stack …) still land in the right place */
+(function(){
+  var h = location.hash;
+  if (h.indexOf('#/') !== 0) return;
+  var parts = h.replace(/^#\/?/, '').split('/');
+  var id = parts[0] === 'work' ? (parts[1] || 'apticore') : (parts[0] || 'home');
+  var el = $(id);
+  if (el) requestAnimationFrame(function(){ el.scrollIntoView(); });
+})();
 
 /* ---------------- interactions ---------------- */
 $('burger').addEventListener('click', function(){
   var open = document.body.classList.toggle('menu-open');
   this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+$('sheet').addEventListener('click', function(e){
+  if (e.target.tagName !== 'A') return;
+  document.body.classList.remove('menu-open');
+  $('burger').setAttribute('aria-expanded', 'false');
 });
 
 var flip = $('flip');
@@ -1013,13 +1065,20 @@ flip.addEventListener('keydown', function(e){
   if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doFlip(); }
 });
 
+/* arrow keys step through the projects when one fills the screen */
 document.addEventListener('keydown', function(e){
-  if (!$('page-work').classList.contains('live')) return;
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  var slug = location.hash.split('/')[2], idx = 0;
-  for (var i = 0; i < CASES.length; i++) if (CASES[i].slug === slug) idx = i;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+  var mid = window.innerHeight / 2, here = -1;
+  for (var i = 0; i < CASES.length; i++){
+    var el = $(CASES[i].slug), r = el.getBoundingClientRect();
+    if (r.top <= mid && r.bottom >= mid) here = i;
+  }
+  if (here < 0) return;
+  e.preventDefault();
   var step = e.key === 'ArrowRight' ? 1 : -1;
-  location.hash = '#/work/' + CASES[(idx + step + CASES.length) % CASES.length].slug;
+  var to = $(CASES[(here + step + CASES.length) % CASES.length].slug);
+  to.scrollIntoView({ behavior: 'smooth' });
 });
 })();
 </script>
