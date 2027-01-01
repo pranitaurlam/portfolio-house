@@ -310,14 +310,13 @@ html{scroll-behavior:smooth}
   animation:drift 22s ease-in-out infinite alternate;pointer-events:none;
 }
 /* the mockup sits on a slight angle and straightens when you reach for it */
+/* a fixed angle, not a hover effect: nothing moves under the cursor */
 .stage-tilt{
   position:relative;z-index:1;width:100%;display:flex;justify-content:center;
   transform:rotateY(-9deg) rotateX(3deg) scale(.97);
   transform-origin:60% 50%;
-  transition:transform .7s var(--ease);
   animation:tiltIn .9s var(--ease);
 }
-.case-stage:hover .stage-tilt{transform:none}
 @keyframes tiltIn{from{opacity:0;transform:rotateY(-22deg) rotateX(7deg) scale(.88) translateX(40px)}}
 .laptop{width:100%;max-width:760px}
 .laptop-screen{
@@ -326,19 +325,15 @@ html{scroll-behavior:smooth}
   box-shadow:0 34px 70px rgba(0,0,0,.5);
   aspect-ratio:16/10.2;
 }
-.laptop-screen img{width:100%;height:100%;object-fit:cover;object-position:top center;
-  transition:transform 6s linear}
-.case-stage:hover .laptop-screen img{transform:scale(1.04)}
+.laptop-screen img{width:100%;height:100%;object-fit:cover;object-position:top center}
 .laptop-deck{
   height:clamp(12px,1.5vh,17px);width:106%;margin-left:-3%;
   background:linear-gradient(180deg,#eef0ef,#c8ccc9);
   border-radius:0 0 10px 10px;
 }
 .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,24px);width:100%;max-width:660px}
-.phone{transition:transform .5s var(--ease)}
 .phone:nth-child(1){transform:rotate(-4deg) translateY(10px)}
 .phone:nth-child(3){transform:rotate(4deg) translateY(10px)}
-.case-stage:hover .phone{transform:none}
 .phone figure{
   border-radius:18px;overflow:hidden;background:#101010;border:6px solid #101010;
   box-shadow:0 22px 46px rgba(0,0,0,.45);aspect-ratio:9/15;
