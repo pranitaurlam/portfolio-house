@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         app: 'app/index.html',
+        classic: 'classic.html',
       },
     },
   },
