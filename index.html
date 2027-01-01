@@ -202,6 +202,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   display:flex;align-items:center;overflow:hidden;z-index:5;
 }
 .marquee-track{display:flex;flex:none;gap:0;animation:slide 38s linear infinite;will-change:transform}
+.stack-foot:hover .marquee-track{animation-play-state:paused}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track span{
   font-family:var(--font-display);text-transform:uppercase;
@@ -288,19 +289,91 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 /* ============================================================
    Stack
    ============================================================ */
-.stack{background:linear-gradient(170deg,#0a2d1e,#0e3d2a);padding:calc(var(--nav-h) + clamp(40px,8vh,90px)) var(--pad) clamp(50px,9vh,110px)}
-.stack h1{font-family:var(--font-display);font-size:clamp(44px,8vw,110px);line-height:.92;text-transform:uppercase}
-.stack .sub{margin-top:14px;font-size:clamp(14px,1.3vw,18px);color:rgba(255,255,255,.7)}
-.stack .tally{color:var(--sand);font-weight:600;margin-top:6px}
-.rule{height:1px;background:rgba(255,255,255,.18);margin:clamp(28px,5vh,52px) 0}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(24px,4vw,56px)}
-.group h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-bottom:18px}
-.group ul{list-style:none;display:flex;flex-wrap:wrap;gap:9px}
-.group li{
-  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.5em 1.05em;
-  font-size:14px;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s;
+.stack{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:#0a2d1e;
+  padding:calc(var(--nav-h) + clamp(28px,6vh,64px)) var(--pad) 0;
 }
-.group li:hover{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+/* slow drifting light, so the page is never dead still */
+.stack::before{
+  content:'';position:absolute;z-index:0;
+  width:90vw;height:90vw;left:-20vw;top:-30vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(43,140,98,.5) 0%,rgba(10,45,30,0) 62%);
+  animation:drift 26s ease-in-out infinite alternate;
+}
+.stack::after{
+  content:'';position:absolute;z-index:0;
+  width:70vw;height:70vw;right:-22vw;bottom:-30vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(228,211,163,.16) 0%,rgba(10,45,30,0) 62%);
+  animation:drift 34s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8vw,6vw,0) scale(1.18)}}
+.stack > *{position:relative;z-index:1}
+
+.stack-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.stack h1{
+  font-family:var(--font-display);font-size:clamp(52px,9.5vw,138px);
+  line-height:.86;text-transform:uppercase;letter-spacing:-.01em;
+}
+.stack h1 em{font-style:normal;color:var(--sand)}
+.stack .hollow{
+  font-family:var(--font-display);text-transform:uppercase;
+  font-size:clamp(20px,3.3vw,48px);line-height:1;margin-top:clamp(6px,1.2vh,14px);
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.45);
+}
+.stack .sub{font-size:clamp(14px,1.3vw,18px);color:rgba(255,255,255,.72);padding-bottom:clamp(6px,1.4vh,16px)}
+.stack .sub b{display:block;font-family:var(--font-display);font-size:clamp(30px,4vw,58px);
+  color:var(--sand);line-height:1;letter-spacing:.01em;font-weight:400}
+
+.grp{
+  display:grid;grid-template-columns:minmax(150px,.22fr) 1fr;
+  gap:clamp(14px,3vw,48px);align-items:baseline;
+  border-top:1px solid rgba(255,255,255,.14);
+  padding:clamp(20px,3.2vh,38px) 0;
+  transition:border-color .3s var(--ease);
+}
+.grp:first-of-type{margin-top:clamp(26px,5vh,54px)}
+.grp:last-of-type{border-bottom:1px solid rgba(255,255,255,.14)}
+.grp:hover{border-color:rgba(228,211,163,.55)}
+.grp h2{
+  font-family:var(--font-display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(17px,2.1vw,30px);line-height:1.05;letter-spacing:.005em;
+  color:rgba(255,255,255,.42);transition:color .3s var(--ease);
+}
+.grp:hover h2{color:var(--sand)}
+.grp h2 i{display:block;font-style:normal;font-family:var(--font-sans);
+  font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--sand);margin-bottom:8px;opacity:.8}
+.grp ul{list-style:none;display:flex;flex-wrap:wrap;gap:clamp(8px,.8vw,13px)}
+.grp li{
+  --tilt:0deg;
+  font-size:clamp(15px,1.55vw,25px);font-weight:600;letter-spacing:-.015em;
+  line-height:1;padding:.5em .78em;border-radius:9px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.045);
+  cursor:default;
+  transition:transform .28s var(--ease),background .28s var(--ease),
+             color .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease);
+  animation:chipIn .5s var(--ease) both;
+}
+.grp li.core{background:var(--sand);color:var(--ink);border-color:var(--sand);font-weight:700}
+.grp li:hover{
+  transform:translateY(-5px) rotate(var(--tilt)) scale(1.04);
+  background:var(--sand);color:var(--ink);border-color:var(--sand);
+  box-shadow:0 14px 30px rgba(0,0,0,.4);
+}
+.grp li.core:hover{background:#fff;border-color:#fff}
+@keyframes chipIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.stack #groups{padding-bottom:clamp(32px,6vh,70px)}
+/* the band always lands at the foot of the page */
+.stack-foot{
+  flex:none;
+  margin-top:auto;margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);
+  margin-bottom:0;padding-top:0;
+  height:var(--marquee-h);background:var(--sand);color:var(--ink);
+  display:flex;align-items:center;overflow:hidden;
+}
 
 /* ============================================================
    Developer card
@@ -400,6 +473,7 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   .card-shot.c2,.card-shot.c3{display:none}
   .cta{flex-direction:column;align-items:stretch}
   .btn{width:100%}
+  .grp{grid-template-columns:1fr;gap:14px}
   .case-text{justify-content:flex-start}
   .case-stage{margin:0;flex-direction:column;align-items:stretch;gap:26px}
   .phones{grid-template-columns:1fr;max-width:280px;margin:0 auto;gap:24px}
@@ -492,11 +566,15 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 
 <!-- ======================= STACK ======================= -->
 <section class="page stack" id="page-stack">
-  <h1>My stack</h1>
-  <p class="sub">things I build with</p>
-  <div class="tally" id="tally"></div>
-  <div class="rule"></div>
-  <div class="groups" id="groups"></div>
+  <div class="stack-head">
+    <div>
+      <h1>My <em>stack</em></h1>
+      <p class="hollow">things I build with</p>
+    </div>
+    <p class="sub"><b id="tally"></b>technologies I reach for</p>
+  </div>
+  <div id="groups"></div>
+  <div class="stack-foot" aria-hidden="true"><div class="marquee-track" id="marquee2"></div></div>
 </section>
 
 <!-- ======================= DEVELOPER CARD ======================= -->
@@ -621,11 +699,12 @@ var CASES = [
     bg:'linear-gradient(135deg,#2a0c26 0%,#4a1540 52%,#1d0819 100%)' }
 ];
 
+/* a leading '*' marks the ones I actually build with every day */
 var STACK = [
-  ['Languages', ['C','Python','Java','Go','JavaScript','SQL']],
-  ['Front-end', ['React.js','Next.js','React Native','Expo','Vite','HTML','CSS','Redux Toolkit']],
-  ['Back-end', ['Node.js','Express.js','MongoDB','Mongoose']],
-  ['Data & ML', ['Data science','XGBoost','Machine learning','Mathematics for AI/ML']],
+  ['Languages', ['*Python','*JavaScript','C','Java','Go','SQL']],
+  ['Front-end', ['*React.js','*React Native','Next.js','Expo','Vite','HTML','CSS','Redux Toolkit']],
+  ['Back-end', ['*Node.js','*Express.js','*MongoDB','Mongoose']],
+  ['Data & ML', ['*XGBoost','Data science','Machine learning','Mathematics for AI/ML']],
   ['Foundations', ['DSA','System design']]
 ];
 
@@ -633,27 +712,34 @@ var MARQUEE = ['React','Node.js','MongoDB','Python','React Native','Next.js','XG
 
 /* ---------------- marquee ---------------- */
 (function(){
-  var t = $('marquee'), html = '';
+  var html = '';
   for (var pass = 0; pass < 2; pass++){
     for (var i = 0; i < MARQUEE.length; i++){
       html += '<span>' + MARQUEE[i] + '</span><span class="sep">/</span>';
     }
   }
-  t.innerHTML = html;
+  $('marquee').innerHTML = html;
+  $('marquee2').innerHTML = html;
 })();
 
 /* ---------------- stack ---------------- */
 (function(){
-  var total = 0, html = '';
+  var total = 0, html = '', step = 0;
   for (var i = 0; i < STACK.length; i++){
     var name = STACK[i][0], items = STACK[i][1];
     total += items.length;
-    html += '<div class="group"><h2>' + name + '</h2><ul>';
-    for (var j = 0; j < items.length; j++) html += '<li>' + items[j] + '</li>';
+    html += '<div class="grp"><h2><i>' + ('0' + (i + 1)).slice(-2) + '</i>' + name + '</h2><ul>';
+    for (var j = 0; j < items.length; j++){
+      var raw = items[j], core = raw.charAt(0) === '*', label = core ? raw.slice(1) : raw;
+      var tilt = ((j % 3) - 1) * 1.6;                 // a touch of scatter on hover
+      html += '<li class="' + (core ? 'core' : '') + '"' +
+              ' style="--tilt:' + tilt + 'deg;animation-delay:' + (step++ * 28) + 'ms">' +
+              label + '</li>';
+    }
     html += '</ul></div>';
   }
   $('groups').innerHTML = html;
-  $('tally').textContent = total + ' technologies';
+  $('tally').textContent = total;
 })();
 
 /* ---------------- case renderer ---------------- */
