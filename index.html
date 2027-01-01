@@ -236,15 +236,40 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
    ============================================================ */
 .case{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);min-height:100svh}
 .case-text{
+  position:relative;
   padding:calc(var(--nav-h) + clamp(20px,5vh,60px)) clamp(18px,2.6vw,46px) clamp(30px,6vh,70px) var(--pad);
   display:flex;flex-direction:column;justify-content:center;
 }
-.case-count{font-size:14.5px;font-weight:700;color:var(--sand);margin-bottom:clamp(14px,2.4vh,24px)}
+.case-text > *{position:relative;z-index:1}
+/* the project number, huge and hollow, behind the title */
+.case-num{
+  position:absolute;z-index:0;left:calc(var(--pad) - .06em);top:50%;
+  transform:translateY(-62%);
+  font-family:var(--font-display);font-size:clamp(200px,30vw,430px);line-height:.72;
+  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.12);
+  pointer-events:none;
+}
+.case-count{font-size:14.5px;font-weight:700;color:var(--sand);margin-bottom:clamp(10px,1.8vh,18px)}
 .case h1{
   font-family:var(--font-display);font-weight:400;
-  font-size:clamp(40px,4.6vw,66px);line-height:.96;letter-spacing:.005em;
+  font-size:clamp(40px,5.2vw,78px);line-height:.92;letter-spacing:.005em;
   text-transform:uppercase;
 }
+.case-meta{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+  margin-top:clamp(12px,2vh,20px);
+  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--sand);
+}
+.case-meta i{width:16px;height:1px;background:rgba(228,211,163,.5);display:block}
+
+/* the 9-project rail */
+.rail{display:flex;gap:7px;margin-top:clamp(22px,4vh,40px)}
+.rail a{display:block;padding:7px 0}
+.rail b{display:block;width:16px;height:3px;border-radius:2px;
+  background:rgba(255,255,255,.3);transition:all .3s var(--ease)}
+.rail a:hover b{background:rgba(255,255,255,.7)}
+.rail a.at b{width:38px;background:var(--sand)}
 .case .lede{margin-top:clamp(16px,2.6vh,26px);font-size:clamp(14.5px,1.12vw,16.5px);line-height:1.62;color:rgba(255,255,255,.8);max-width:40ch}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(18px,2.8vh,28px)}
 .chip{
@@ -253,12 +278,28 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
 }
 
 .case-stage{
-  position:relative;
+  position:relative;overflow:hidden;
   margin:var(--nav-h) 0 clamp(20px,6vh,58px);
   background:rgba(0,0,0,.2);
   padding:clamp(24px,5vh,56px) clamp(18px,3vw,54px) clamp(58px,9vh,96px);
   display:flex;align-items:center;justify-content:center;
+  perspective:1600px;
 }
+.stage-glow{
+  position:absolute;z-index:0;width:120%;aspect-ratio:1;left:-10%;top:-35%;
+  background:radial-gradient(circle,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 58%);
+  animation:drift 22s ease-in-out infinite alternate;pointer-events:none;
+}
+/* the mockup sits on a slight angle and straightens when you reach for it */
+.stage-tilt{
+  position:relative;z-index:1;width:100%;display:flex;justify-content:center;
+  transform:rotateY(-9deg) rotateX(3deg) scale(.97);
+  transform-origin:60% 50%;
+  transition:transform .7s var(--ease);
+  animation:tiltIn .9s var(--ease);
+}
+.case-stage:hover .stage-tilt{transform:none}
+@keyframes tiltIn{from{opacity:0;transform:rotateY(-22deg) rotateX(7deg) scale(.88) translateX(40px)}}
 .laptop{width:100%;max-width:760px}
 .laptop-screen{
   border-radius:14px 14px 4px 4px;overflow:hidden;background:#101010;
@@ -266,18 +307,24 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   box-shadow:0 34px 70px rgba(0,0,0,.5);
   aspect-ratio:16/10.2;
 }
-.laptop-screen img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.laptop-screen img{width:100%;height:100%;object-fit:cover;object-position:top center;
+  transition:transform 6s linear}
+.case-stage:hover .laptop-screen img{transform:scale(1.04)}
 .laptop-deck{
   height:clamp(12px,1.5vh,17px);width:106%;margin-left:-3%;
   background:linear-gradient(180deg,#eef0ef,#c8ccc9);
   border-radius:0 0 10px 10px;
 }
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,24px);width:100%;max-width:760px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,24px);width:100%;max-width:660px}
+.phone{transition:transform .5s var(--ease)}
+.phone:nth-child(1){transform:rotate(-4deg) translateY(10px)}
+.phone:nth-child(3){transform:rotate(4deg) translateY(10px)}
+.case-stage:hover .phone{transform:none}
 .phone figure{
   border-radius:18px;overflow:hidden;background:#101010;border:6px solid #101010;
-  box-shadow:0 22px 46px rgba(0,0,0,.45);aspect-ratio:9/18;
+  box-shadow:0 22px 46px rgba(0,0,0,.45);aspect-ratio:9/15;
 }
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .phone figcaption{text-align:center;font-weight:700;font-size:clamp(12px,1vw,15px);margin-top:14px}
 
 .case-nav{
@@ -286,8 +333,16 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   display:flex;justify-content:space-between;gap:16px;
   font-size:clamp(13px,1.05vw,15.5px);font-weight:600;
 }
-.case-nav a{display:inline-flex;gap:8px;opacity:.88;transition:opacity .2s,transform .25s var(--ease)}
-.case-nav a:hover{opacity:1;transform:translateY(-1px)}
+.case-nav a{
+  display:inline-flex;align-items:center;gap:10px;opacity:.9;
+  border:1px solid rgba(255,255,255,.22);border-radius:999px;
+  padding:.6em 1.15em;background:rgba(255,255,255,.05);
+  transition:all .28s var(--ease);
+}
+.case-nav a:hover{opacity:1;background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.case-nav .ar{transition:transform .28s var(--ease)}
+.case-nav a:hover .ar{transform:translateX(3px)}
+.case-nav a:first-child:hover .ar{transform:translateX(-3px)}
 
 /* ============================================================
    Stack
@@ -545,6 +600,9 @@ body[data-page="contact"] .pill.on{background:#10301f;color:#fff}
   .ribbon{height:66px}
   .hang{transform-origin:50% -150px}
   .case-text{justify-content:flex-start}
+  .case-num{font-size:190px;top:auto;bottom:-10px;transform:none;opacity:.7}
+  .stage-tilt{transform:none;animation:none}
+  .rail{margin-top:24px}
   .case-stage{margin:0;flex-direction:column;align-items:stretch;gap:26px}
   .phones{grid-template-columns:1fr;max-width:280px;margin:0 auto;gap:24px}
   .case-nav{position:static;width:100%;margin-top:4px}
@@ -714,14 +772,14 @@ var $ = function(id){ return document.getElementById(id); };
 
 /* ---------------- data ---------------- */
 var CASES = [
-  { slug:'apticore', title:'AptiCore', h1:'AptiCore',
+  { slug:'apticore', meta:['Aptitude prep','Full-stack','2026'], title:'AptiCore', h1:'AptiCore',
     text:'Helps students get ready for placements. It checks your GitHub and résumé, runs mock interviews and tracks your progress.',
     tech:['React','Node.js','Express','MongoDB'],
     shot:'/shots/apticore.jpg',
     live:'https://apti-core-aerg.vercel.app/',
     bg:'linear-gradient(135deg,#0a2d1e 0%,#11402c 55%,#0a2a1c 100%)' },
 
-  { slug:'ipl', title:'IPL Match Predictor', h1:'IPL Match<br>Predictor',
+  { slug:'ipl', meta:['IPL predictor','Data science','2026'], title:'IPL Match Predictor', h1:'IPL Match<br>Predictor',
     text:'Pick two teams, a venue and the toss. The model gives each team’s chance of winning, learned from 1,212 real matches.',
     tech:['Python','Data science','React'],
     shot:'/shots/ipl.jpg',
@@ -729,7 +787,7 @@ var CASES = [
     repo:'https://github.com/pranitaurlam/ipl-match-predictor',
     bg:'linear-gradient(135deg,#0d1b45 0%,#17306e 55%,#0b1536 100%)' },
 
-  { slug:'mindforge', title:'Student Learning Platform', h1:'Student<br>Learning<br>Platform',
+  { slug:'mindforge', meta:['Learning platform','Full-stack','2026'], title:'Student Learning Platform', h1:'Student<br>Learning<br>Platform',
     text:'One place for students to practise, take mock tests, ask an AI tutor and see how their learning is going.',
     tech:['React','Node.js','Express','MongoDB'],
     shot:'/shots/mindforge.jpg',
@@ -737,7 +795,7 @@ var CASES = [
     repo:'https://github.com/pranitaurlam/Student-Learning-Progress-Management-Platform',
     bg:'linear-gradient(135deg,#2e2208 0%,#4a340c 52%,#1d1505 100%)' },
 
-  { slug:'cityflow', title:'City-flow Bengaluru', h1:'City-flow<br>Bengaluru',
+  { slug:'cityflow', meta:['Traffic forecasting','Mobile + web + ML','2026'], title:'City-flow Bengaluru', h1:'City-flow<br>Bengaluru',
     text:'Shows how busy Bengaluru’s roads are likely to be over the next 7 days, on the web and on your phone.',
     tech:['Python','XGBoost','React','React Native'],
     shot:'/shots/cityflow.jpg',
@@ -745,21 +803,22 @@ var CASES = [
     repo:'https://github.com/pranitaurlam/city-flow-Smart-Urban-Traffic-Forecasting-Platform',
     bg:'linear-gradient(135deg,#0d2a17 0%,#1a4a29 52%,#0a2012 100%)' },
 
-  { slug:'dormmatch', title:'DormMatch', h1:'DormMatch',
+  { slug:'dormmatch', meta:['Roommate matching','Mobile app','2026'], title:'DormMatch', h1:'DormMatch',
     text:'A campus app that matches roommates by habits and schedule. Students can also chat, split bills and swap things.',
     tech:['React Native','Expo','JavaScript'],
     phones:[['/shots/dorm-match.jpg','Match'],['/shots/dorm-chat.jpg','Chat'],['/shots/dorm-swap.jpg','Campus Swap']],
+    live:'https://dorm-match-web.vercel.app/',
     repo:'https://github.com/pranitaurlam/dorm-match',
     bg:'linear-gradient(135deg,#3b1d0e 0%,#69341a 52%,#2a1409 100%)' },
 
-  { slug:'moonlit', title:'Moonlit Pages', h1:'Moonlit<br>Pages',
+  { slug:'moonlit', meta:['Memory journal','Next.js','2026'], title:'Moonlit Pages', h1:'Moonlit<br>Pages',
     text:'A digital memory journal where you keep photos, write stories and collect moments in your own scrapbook.',
     tech:['Next.js','React','JavaScript'],
     shot:'/shots/moonlit.jpg',
     live:'https://moonlit-pages-sigma.vercel.app/',
     bg:'linear-gradient(135deg,#221344 0%,#3a2168 52%,#190e33 100%)' },
 
-  { slug:'taskapp', title:'Task Management', h1:'Task<br>Management',
+  { slug:'taskapp', meta:['Cart & tasks','React','2025'], title:'Task Management', h1:'Task<br>Management',
     text:'A task and cart app. Browse products by category, add them to your cart and keep track of every item.',
     tech:['React','JavaScript'],
     shot:'/shots/taskapp.jpg',
@@ -767,7 +826,7 @@ var CASES = [
     repo:'https://github.com/pranitaurlam/CART-MANAGEMENT',
     bg:'linear-gradient(135deg,#0e1425 0%,#1b2544 52%,#0a0f1d 100%)' },
 
-  { slug:'pantryclean', title:'PantryClean', h1:'PantryClean',
+  { slug:'pantryclean', meta:['Recipe normalizer','Vanilla JS','2026'], title:'PantryClean', h1:'PantryClean',
     text:'Paste any recipe and get a clean ingredient list, with the units converted and unclear amounts flagged.',
     tech:['HTML','CSS','JavaScript'],
     shot:'/shots/pantryclean.jpg',
@@ -775,7 +834,7 @@ var CASES = [
     repo:'https://github.com/pranitaurlam/OJT-recipe_unit_normalizer',
     bg:'linear-gradient(135deg,#07262a 0%,#0f4047 52%,#051c20 100%)' },
 
-  { slug:'jasmine', title:'Jasmine AI', h1:'Jasmine AI',
+  { slug:'jasmine', meta:['AI beauty assistant','React + Vite','2026'], title:'Jasmine AI', h1:'Jasmine AI',
     text:'An AI beauty assistant that suggests skincare and makeup for your own skin, so you can stop guessing.',
     tech:['React','Vite','JavaScript'],
     shot:'/shots/jasmine.jpg',
@@ -862,21 +921,37 @@ function renderCase(i){
   var nextHref = i === CASES.length - 1 ? '#/contact' : '#/work/' + next.slug;
   var nextLabel = i === CASES.length - 1 ? 'Contact me' : next.title;
 
+  var meta = '';
+  for (var m = 0; m < c.meta.length; m++){
+    meta += (m ? '<i></i>' : '') + '<span>' + esc(c.meta[m]) + '</span>';
+  }
+
+  var rail = '';
+  for (var r = 0; r < CASES.length; r++){
+    rail += '<a class="' + (r === i ? 'at' : '') + '" href="#/work/' + CASES[r].slug +
+            '" aria-label="' + esc(CASES[r].title) + '"><b></b></a>';
+  }
+
   var el = $('page-work');
   el.style.background = c.bg;
   el.innerHTML =
     '<div class="case">' +
       '<div class="case-text">' +
+        '<div class="case-num" aria-hidden="true">' + ('0' + (i + 1)).slice(-2) + '</div>' +
         '<div class="case-count">Project ' + (i + 1) + ' of ' + CASES.length + '</div>' +
         '<h1>' + c.h1 + '</h1>' +
+        '<div class="case-meta">' + meta + '</div>' +
         '<p class="lede">' + esc(c.text) + '</p>' +
         '<div class="chips">' + chips + '</div>' +
         '<div class="cta">' + btns + '</div>' +
+        '<div class="rail">' + rail + '</div>' +
       '</div>' +
-      '<div class="case-stage">' + stage +
+      '<div class="case-stage">' +
+        '<div class="stage-glow" aria-hidden="true"></div>' +
+        '<div class="stage-tilt">' + stage + '</div>' +
         '<div class="case-nav">' +
-          '<a href="' + prevHref + '">&larr; ' + esc(prevLabel) + '</a>' +
-          '<a href="' + nextHref + '">' + esc(nextLabel) + ' &rarr;</a>' +
+          '<a href="' + prevHref + '"><span class="ar">&larr;</span>' + esc(prevLabel) + '</a>' +
+          '<a href="' + nextHref + '">' + esc(nextLabel) + '<span class="ar">&rarr;</span></a>' +
         '</div>' +
       '</div>' +
     '</div>';
